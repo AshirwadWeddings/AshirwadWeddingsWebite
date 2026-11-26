@@ -1610,7 +1610,8 @@ input, select, textarea { font-family: inherit; }
   color: var(--gold-muted);
 }
 
-.contact-detail-row a {
+.contact-detail-row a,
+.contact-detail-row span {
   color: var(--brand-deep);
   text-decoration: none;
   font-weight: 500;
