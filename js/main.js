@@ -776,3 +776,58 @@ const DESTINATIONS = [
 
   revealElements.forEach(el => observer.observe(el));
 })();
+
+
+/* ============================================================
+   12. LEGAL POLICIES MODAL
+   ============================================================ */
+(function initLegalModal() {
+  const modal      = document.getElementById('legal-modal');
+  const title      = document.getElementById('legal-modal-title');
+  const body       = document.getElementById('legal-modal-body');
+  const closeBtn   = document.getElementById('legal-modal-close');
+  const ackBtn     = document.getElementById('legal-modal-ack');
+  const privacyBtn = document.getElementById('open-privacy-btn');
+  const termsBtn   = document.getElementById('open-terms-btn');
+
+  if (!modal || !title || !body) return;
+
+  const content = {
+    privacy: {
+      title: 'Privacy Policy',
+      html: '<p>Ashirwad Weddings &amp; Events values and respects the privacy of our clients and families.</p><p style="margin-top:12px;">Any personal information (including names, contact numbers, email addresses, guest counts, and event dates) shared with us via our website, enquiry form, or WhatsApp is used exclusively for event planning, vendor coordination, and direct communication. We never sell, rent, or share personal data with third-party advertisers or marketing agencies.</p>'
+    },
+    terms: {
+      title: 'Terms of Service',
+      html: '<p>Ashirwad Weddings &amp; Events provides full-service wedding, social, and corporate event management and consultation services.</p><p style="margin-top:12px;">All bookings, hotel reservations, and vendor partnerships are formalized through mutual agreements and customized event contracts. Enquiries submitted through this website are preliminary expressions of interest and do not constitute a binding booking until formal agreements are signed and advances are processed.</p>'
+    }
+  };
+
+  function open(key) {
+    const data = content[key];
+    if (!data) return;
+    title.textContent = data.title;
+    body.innerHTML = data.html;
+    if (typeof modal.showModal === 'function') {
+      modal.showModal();
+    } else {
+      modal.setAttribute('open', '');
+    }
+  }
+
+  function close() {
+    if (typeof modal.close === 'function') {
+      modal.close();
+    } else {
+      modal.removeAttribute('open');
+    }
+  }
+
+  privacyBtn?.addEventListener('click', () => open('privacy'));
+  termsBtn?.addEventListener('click', () => open('terms'));
+  closeBtn?.addEventListener('click', close);
+  ackBtn?.addEventListener('click', close);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+})();
