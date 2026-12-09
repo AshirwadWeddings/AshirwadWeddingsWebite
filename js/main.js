@@ -85,7 +85,7 @@ const DESTINATIONS = [
     vibe: 'Royal Lake Palaces',
     img: 'https://images.unsplash.com/photo-1703092289078-ff03b771237c?auto=format&fit=crop&w=800&q=80',
     desc: "The City of Lakes — regal lakeside mandaps, majestic palace courtyards, and timeless Rajput hospitality.",
-    venues: ['The Oberoi Udaivilas', 'Mementos by ITC Hotels']
+    venues: ['The Oberoi Udaivilas', 'Mementos by ITC Hotels','Radisson Blu Palace Resort']
   },
   {
     id: 'jaipur',
