@@ -107,7 +107,7 @@ const DESTINATIONS = [
     vibe: 'Sunset Beach & Heritage',
     img: 'https://images.unsplash.com/photo-1695411560235-595738c0dbda?auto=format&fit=crop&w=800&q=80',
     desc: "Golden sands, sunset beachfront pheras, private Portuguese estates, and vibrant multi-day coastal soirees.",
-    venues: ['Taj Holiday Village', 'Grand Hyatt Goa', 'Gateway by Taj']
+    venues: ['Taj Holiday Village', 'Grand Hyatt Goa', 'Gateway by Taj','ITC Grand Goa']
   },
   {
     id: 'kerala',

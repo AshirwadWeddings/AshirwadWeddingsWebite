@@ -477,18 +477,20 @@ input, select, textarea { font-family: inherit; }
   .brand-logo-img {
     height: 36px;
   }
-  .site-header .btn-primary {
+  .site-header:not(.scrolled) .btn-primary,
+  .site-header.scrolled .btn-primary {
     padding: 7px 12px;
     font-size: 0.7rem;
     letter-spacing: 0.04em;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .header-actions {
-    gap: 5px;
+    gap: 6px;
   }
-  .site-header .btn-primary {
+  .site-header:not(.scrolled) .btn-primary,
+  .site-header.scrolled .btn-primary {
     display: none;
   }
 }
