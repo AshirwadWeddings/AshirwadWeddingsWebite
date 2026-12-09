@@ -535,14 +535,18 @@ const DESTINATIONS = [
       statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    // Honeypot spam protection
+    if (form.elements['botcheck'] && form.elements['botcheck'].checked) {
+      return;
+    }
+
     setLoadingState(true);
 
     try {
-      const data     = new FormData(form);
+      const data     = new URLSearchParams(new FormData(form));
       const response = await fetch(form.action, {
         method: 'POST',
         body:   data,
-        headers: { Accept: 'application/json' },
       });
       const result   = await response.json().catch(() => ({}));
 
