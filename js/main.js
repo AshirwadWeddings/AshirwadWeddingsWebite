@@ -544,8 +544,9 @@ const DESTINATIONS = [
         body:   data,
         headers: { Accept: 'application/json' },
       });
+      const result   = await response.json().catch(() => ({}));
 
-      if (response.ok) {
+      if (response.ok && result.success !== false) {
         const waUrl = buildWhatsAppUrl();
         const nameInput = form.elements['name'] || form.elements['fullname'] || document.getElementById('name');
         const clientName = (nameInput && nameInput.value.trim()) || '';

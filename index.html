@@ -743,14 +743,16 @@
       <form
         class="enquiry-form"
         id="enquiry-form"
-        action="https://formspree.io/f/xgakokob"
+        action="https://api.web3forms.com/submit"
         method="POST"
         novalidate
         aria-label="Event enquiry form"
       >
-        <!-- Honeypot spam protection (hidden from users) -->
-        <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="_subject" value="New Event Enquiry — Ashirwad Weddings & Events Website">
+        <!-- Web3Forms Access Key & Spam Protection -->
+        <input type="hidden" name="access_key" value="705f787a-a601-4c9c-846c-c1b2e89fc6ce">
+        <input type="hidden" name="subject" value="New Event Enquiry — Ashirwad Weddings & Events Website">
+        <input type="hidden" name="from_name" value="Ashirwad Weddings Website">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
         <div class="form-row">
           <div class="form-group">
@@ -964,6 +966,6 @@
   </dialog>
 
   <!-- Main JS -->
-  <script src="js/main.js?v=54"></script>
+  <script src="js/main.js?v=55"></script>
 </body>
 </html>
