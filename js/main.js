@@ -836,3 +836,33 @@ const DESTINATIONS = [
     if (e.target === modal) close();
   });
 })();
+
+
+/* ============================================================
+   13. SINGLE VIDEO PLAYBACK (AUTO-PAUSE OTHERS)
+   ============================================================ */
+(function initSingleVideoPlayback() {
+  const videos = document.querySelectorAll('#video-testimonials video');
+  if (!videos.length) return;
+
+  videos.forEach(video => {
+    video.addEventListener('play', () => {
+      videos.forEach(other => {
+        if (other !== video && !other.paused) {
+          other.pause();
+        }
+      });
+    });
+  });
+
+  // Pause any playing video when switching away from the Video tab
+  document.querySelectorAll('.testimonial-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (tab.id !== 'tab-video') {
+        videos.forEach(v => {
+          if (!v.paused) v.pause();
+        });
+      }
+    });
+  });
+})();
