@@ -1,0 +1,21 @@
+{
+  "name": "Ashirwad Weddings & Events",
+  "short_name": "Ashirwad",
+  "description": "Luxury destination wedding planner and full-service event management company in Mumbai, India & worldwide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF6EE",
+  "theme_color": "#6B1F2F",
+  "icons": [
+    {
+      "src": "/images/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

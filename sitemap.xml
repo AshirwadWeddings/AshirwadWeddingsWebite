@@ -1,9 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ashirwadweddings.com/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-25</lastmod>
+    <image:image>
+      <image:loc>https://ashirwadweddings.com/images/og-preview.jpg</image:loc>
+      <image:title>Ashirwad Weddings &amp; Events — Luxury Destination Wedding Planner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ashirwadweddings.com/images/about-main-wedding.webp</image:loc>
+      <image:title>Indian destination wedding varmala ceremony by Ashirwad Weddings &amp; Events</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ashirwadweddings.com/services/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ashirwadweddings.com/destinations/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ashirwadweddings.com/destinations/mumbai/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ashirwadweddings.com/destinations/udaipur/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ashirwadweddings.com/destinations/jaipur/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ashirwadweddings.com/destinations/goa/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ashirwadweddings.com/destinations/hyderabad/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ashirwadweddings.com/destinations/international/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

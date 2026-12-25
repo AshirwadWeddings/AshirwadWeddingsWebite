@@ -72,254 +72,50 @@
 
 
 /* ============================================================
-   3. CURATED DESTINATIONS VISUAL SHOWCASE
+   3. CURATED DESTINATIONS FILTER (PROGRESSIVE ENHANCEMENT)
+   All 16 destination cards are pre-rendered in index.html for
+   instant load, zero CLS, and full search-engine crawlability.
    ============================================================ */
-const DESTINATIONS = [
-  // India (12)
-  {
-    id: 'udaipur',
-    name: 'Udaipur',
-    country: 'Rajasthan, India',
-    region: 'india',
-    categories: ['palace'],
-    vibe: 'Royal Lake Palaces',
-    img: 'https://images.unsplash.com/photo-1703092289078-ff03b771237c?auto=format&fit=crop&w=800&q=80',
-    desc: "The City of Lakes — regal lakeside mandaps, majestic palace courtyards, and timeless Rajput hospitality.",
-    venues: ['The Oberoi Udaivilas', 'Mementos by ITC Hotels','Radisson Blu Palace Resort']
-  },
-  {
-    id: 'jaipur',
-    name: 'Jaipur',
-    country: 'Rajasthan, India',
-    region: 'india',
-    categories: ['palace'],
-    vibe: 'Forts & Royal Havelis',
-    img: 'https://images.unsplash.com/photo-1670570586106-c1bc75d94b46?auto=format&fit=crop&w=800&q=80',
-    desc: "The Pink City — opulent fort courtyards, heritage havelis, and grand celebrations steeped in royal Rajasthani pageantry.",
-    venues: ['Taj Devi Ratn', 'Mundota Fort & Palace']
-  },
-  {
-    id: 'goa',
-    name: 'Goa',
-    country: 'India',
-    region: 'india',
-    categories: ['coastal'],
-    vibe: 'Sunset Beach & Heritage',
-    img: 'https://images.unsplash.com/photo-1695411560235-595738c0dbda?auto=format&fit=crop&w=800&q=80',
-    desc: "Golden sands, sunset beachfront pheras, private Portuguese estates, and vibrant multi-day coastal soirees.",
-    venues: ['Taj Holiday Village', 'Grand Hyatt Goa', 'Gateway by Taj','ITC Grand Goa']
-  },
-  {
-    id: 'kerala',
-    name: 'Kerala',
-    country: 'India',
-    region: 'india',
-    categories: ['coastal'],
-    vibe: 'Emerald Backwaters',
-    img: 'https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=800&q=80',
-    desc: "God's Own Country — tranquil palm-fringed backwaters, luxury tropical resorts, and lush, serene landscapes.",
-    venues: ['Grand Hyatt Kochi', 'Taj Bekal Resort & Spa']
-  },
-  {
-    id: 'hyderabad',
-    name: 'Hyderabad',
-    country: 'Telangana, India',
-    region: 'india',
-    categories: ['metro'],
-    vibe: 'Grand Resorts & Film City',
-    img: 'https://images.unsplash.com/photo-1560237606-f82b6cb1ebbf?auto=format&fit=crop&w=800&q=80',
-    desc: "The City of Pearls — hosted grand guest hospitality, artist management, and turnkey logistics across world-class properties.",
-    venues: ['Hilton Hyderabad', 'Ramoji Film City']
-  },
-  {
-    id: 'bengaluru',
-    name: 'Bengaluru',
-    country: 'Karnataka, India',
-    region: 'india',
-    categories: ['metro'],
-    vibe: 'Garden Estates & Luxury',
-    img: 'https://images.unsplash.com/photo-1672828792610-c336e7db6646?auto=format&fit=crop&w=800&q=80',
-    desc: "Silicon City — premier five-star luxury ballrooms, sprawling palace grounds, and bespoke metropolitan galas.",
-    venues: ['JW Marriott Prestige Golfshire']
-  },
-  {
-    id: 'mumbai',
-    name: 'Mumbai',
-    country: 'Maharashtra, India',
-    region: 'india',
-    categories: ['coastal', 'metro'],
-    vibe: 'Seafront Glamour & Banquets',
-    img: 'https://images.unsplash.com/photo-1781636582616-cbc208ad57d3?auto=format&fit=crop&w=800&q=80',
-    desc: "India's cosmopolitan capital — iconic seafront hotels, grand heritage ballrooms, and high-profile private celebrations.",
-    venues: ['The Taj Mahal Palace', 'Taj Lands End', 'Grand Hyatt Mumbai', 'The Westin Powai', 'Fairmont Mumbai', 'Sahara Star']
-  },
-  {
-    id: 'rishikesh',
-    name: 'Rishikesh',
-    country: 'Uttarakhand, India',
-    region: 'india',
-    categories: ['hills'],
-    vibe: 'Sacred Himalayan Ganges',
-    img: 'https://images.unsplash.com/photo-1598609970679-53239f2ede82?auto=format&fit=crop&w=800&q=80',
-    desc: "Sacred Himalayan town on the holy Ganges — tranquil, spiritual, and intimate riverside wedding mandaps.",
-    venues: ['The Westin Resort & Spa', 'Antalya Resort']
-  },
-  {
-    id: 'mussoorie',
-    name: 'Mussoorie',
-    country: 'Uttarakhand, India',
-    region: 'india',
-    categories: ['hills'],
-    vibe: 'Misty Mountain Hills',
-    img: 'https://images.unsplash.com/photo-1651307110965-8340722facc0?auto=format&fit=crop&w=800&q=80',
-    desc: "Queen of the Hills — misty mountain panoramas, crisp highland weather, and colonial heritage manor venues.",
-    venues: ['JW Marriott Mussoorie Walnut Grove']
-  },
-  {
-    id: 'surat',
-    name: 'Surat',
-    country: 'Gujarat, India',
-    region: 'india',
-    categories: ['metro'],
-    vibe: 'Opulent Luxury Banquets',
-    img: 'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=800&q=80',
-    desc: "Vibrant cultural hub of Gujarat — grand multi-day community celebrations, bespoke catering, and lavish setups.",
-    venues: ['Le Méridien Surat', 'Avadh Utopia', 'Bhavanta Resort']
-  },
-  {
-    id: 'coorg',
-    name: 'Coorg',
-    country: 'Karnataka, India',
-    region: 'india',
-    categories: ['hills'],
-    vibe: 'Coffee Plantation Retreats',
-    img: 'https://images.unsplash.com/photo-1756825676966-93efb43d2b81?auto=format&fit=crop&w=800&q=80',
-    desc: "The Scotland of India — lush private coffee estates, serene misty mornings, and intimate nature soirees.",
-    venues: ['Taj Madikeri Resort & Spa', 'Montrose Golf Resort & Spa', 'The Coorg Wilderness Resort & Spa']
-  },
-  {
-    id: 'bidar',
-    name: 'Bidar',
-    country: 'Karnataka, India',
-    region: 'india',
-    categories: ['palace'],
-    vibe: 'Deccan Citadel Traditions',
-    img: 'https://images.unsplash.com/photo-1793133482705-4cf112a56b92?auto=format&fit=crop&w=800&q=80',
-    desc: "Historic Deccan citadel — rich cultural legacy, grand multi-day family celebrations, and customized hospitality.",
-    venues: ['Heritage Fort Venues & Banquets']
-  },
-
-  // International (4)
-  {
-    id: 'bahrain',
-    name: 'Bahrain',
-    country: 'Bahrain',
-    region: 'international',
-    categories: ['international'],
-    vibe: 'Arabian Gulf Luxury',
-    img: 'https://images.unsplash.com/photo-1748066768504-99532da7d1e9?auto=format&fit=crop&w=800&q=80',
-    desc: "Arabian Gulf jewel — luxury five-star island resorts, beachfront banquets, and seamless cross-border NRI event production.",
-    venues: ['Royal Saray Resort', 'Four Seasons Bahrain Bay', 'The Gulf Hotel', 'Wyndham Grand', 'Wyndham Garden']
-  },
-  {
-    id: 'thailand',
-    name: 'Thailand',
-    country: 'Thailand',
-    region: 'international',
-    categories: ['coastal', 'international'],
-    vibe: 'Tropical Beachfront Buyouts',
-    img: 'https://images.unsplash.com/photo-1786511905202-4bed727d9b0d?auto=format&fit=crop&w=800&q=80',
-    desc: "Tropical paradise — luxury resort buyouts, turquoise oceanfront mandaps, and sunset celebration galas.",
-    venues: ['JW Marriott Khao Lak Resort & Spa']
-  },
-  {
-    id: 'nepal',
-    name: 'Nepal',
-    country: 'Nepal',
-    region: 'international',
-    categories: ['hills', 'international'],
-    vibe: 'Himalayan Panoramas',
-    img: 'https://images.unsplash.com/photo-1611516491426-03025e6043c8?auto=format&fit=crop&w=800&q=80',
-    desc: "Kathmandu valley heritage palaces, serene Himalayan mountain panoramas, and sacred wedding rituals.",
-    venues: ['Hyatt Regency Kathmandu', 'Kathmandu Marriott Hotel']
-  },
-  {
-    id: 'sri-lanka',
-    name: 'Sri Lanka',
-    country: 'Sri Lanka',
-    region: 'international',
-    categories: ['coastal', 'international'],
-    vibe: 'Oceanfront Luxury Resorts',
-    img: 'https://images.unsplash.com/photo-1783254887950-fc17bd0e8574?auto=format&fit=crop&w=800&q=80',
-    desc: "Pearl of the Indian Ocean — tranquil beachfront lagoons, colonial heritage ballrooms, and oceanfront sunset mandaps.",
-    venues: ['Taj Samudra Colombo', 'Anantara Kalutara Resort']
-  }
-];
-
 (function initDestinationsShowcase() {
   const grid = document.getElementById('dest-grid');
   const tabs = document.querySelectorAll('.dest-tab');
   const destInput = document.getElementById('destination');
 
+  // Support deep-link pre-fill from destination guide pages (e.g. /?destination=Udaipur#contact)
+  if (destInput) {
+    const params = new URLSearchParams(window.location.search);
+    const presetDest = params.get('destination');
+    if (presetDest) {
+      destInput.value = presetDest;
+    }
+  }
+
   if (!grid) return;
 
-  function render(filter) {
-    const list = filter === 'all'
-      ? DESTINATIONS
-      : DESTINATIONS.filter(d => {
-          if (filter === 'international') return d.region === 'international' || d.categories?.includes('international');
-          if (filter === 'palace') return d.categories?.includes('palace');
-          if (filter === 'coastal') return d.categories?.includes('coastal');
-          if (filter === 'hills') return d.categories?.includes('hills');
-          if (filter === 'metro') return d.categories?.includes('metro');
-          return d.region === filter || d.categories?.includes(filter);
-        });
+  const cards = Array.from(grid.querySelectorAll('.dest-card'));
 
-    grid.innerHTML = list.map(d => `
-      <article class="dest-card" data-id="${d.id}">
-        <div class="dest-card-media">
-          <img src="${d.img}" alt="${d.name} Wedding & Event Destination" class="dest-card-img" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80';">
-          <div class="dest-card-badges">
-            <span class="dest-card-badge">${d.vibe}</span>
-            <span class="dest-card-flag">${d.region === 'international' ? 'International' : 'India'}</span>
-          </div>
-        </div>
-        <div class="dest-card-body">
-          <div class="dest-card-header">
-            <h3 class="dest-card-name">${d.name}</h3>
-            <span class="dest-card-vibe">${d.country}</span>
-          </div>
-          <p class="dest-card-desc">${d.desc}</p>
-          ${d.venues && d.venues.length ? `
-            <div class="dest-card-venues">
-              <span class="venues-label">Featured Venues:</span>
-              <div class="venues-tags">
-                ${d.venues.map(v => `<span class="venue-tag">${v}</span>`).join('')}
-              </div>
-            </div>
-          ` : ''}
-          <a href="#contact" class="dest-card-action" data-dest="${d.name}" aria-label="Plan your event in ${d.name}">
-            <span>Inquire For This Destination</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </article>
-    `).join('');
-
-    // Pre-fill destination field when clicking "Inquire For This Destination"
-    grid.querySelectorAll('.dest-card-action').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const place = btn.getAttribute('data-dest');
-        if (destInput && place) {
-          destInput.value = place;
-          destInput.focus();
-        }
-      });
+  function applyFilter(filter) {
+    cards.forEach(card => {
+      const region = card.getAttribute('data-region') || '';
+      const categories = (card.getAttribute('data-categories') || '').split(/\s+/).filter(Boolean);
+      const matches = filter === 'all'
+        || (filter === 'international' && (region === 'international' || categories.includes('international')))
+        || region === filter
+        || categories.includes(filter);
+      card.classList.toggle('hidden', !matches);
     });
   }
+
+  // Pre-fill destination field when clicking "Inquire For This Destination"
+  grid.querySelectorAll('.dest-card-action').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const place = btn.getAttribute('data-dest');
+      if (destInput && place) {
+        destInput.value = place;
+        destInput.focus();
+      }
+    });
+  });
 
   // Filter tabs
   tabs.forEach(tab => {
@@ -331,12 +127,9 @@ const DESTINATIONS = [
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
       const filter = tab.getAttribute('data-filter') || 'all';
-      render(filter);
+      applyFilter(filter);
     });
   });
-
-  // Initial render
-  render('all');
 })();
 
 
@@ -367,6 +160,12 @@ const DESTINATIONS = [
       if (panel) {
         panel.classList.remove('hidden');
         panel.removeAttribute('aria-hidden');
+        // Lazily trigger metadata preload only when the Video tab is opened
+        if (tab.id === 'tab-video') {
+          panel.querySelectorAll('video[preload="none"]').forEach(v => {
+            v.setAttribute('preload', 'metadata');
+          });
+        }
       }
     });
   });
