@@ -383,6 +383,8 @@ const DESTINATIONS = [
 
   if (!form) return;
 
+  const formLoadedAt = Date.now();
+
   // Field-level validation rules
   const rules = {
     name:       { required: true, minLength: 2, label: 'Name' },
@@ -535,8 +537,22 @@ const DESTINATIONS = [
       statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    // Honeypot spam protection
+    // Honeypot & speed-trap spam protection (bots submit in < 3 seconds)
     if (form.elements['botcheck'] && form.elements['botcheck'].checked) {
+      return;
+    }
+    if (Date.now() - formLoadedAt < 3000) {
+      return;
+    }
+
+    // Block URLs / HTML injection in text fields
+    const combinedInput = [
+      form.elements['name']?.value,
+      form.elements['destination']?.value,
+      form.elements['message']?.value
+    ].join(' ');
+    if (/(https?:\/\/|www\.|<a\s|href=)/i.test(combinedInput)) {
+      showStatus('error', 'Please remove website links or HTML tags from your enquiry.');
       return;
     }
 
@@ -544,6 +560,7 @@ const DESTINATIONS = [
 
     try {
       const data     = new URLSearchParams(new FormData(form));
+      data.append('app_token', 'ashirwad_web_2026_verified');
       const response = await fetch(form.action, {
         method: 'POST',
         body:   data,
